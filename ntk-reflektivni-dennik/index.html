@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Národní technická knihovna — reflektivní deník | ISKM03</title>
+<meta name="description" content="Reflektivní deník z návštěvy Národní technické knihovny v Praze. Úkol do předmětu ISKM03 – Literatura, knihovní procesy a trh, FF MU.">
+<meta name="author" content="[Jméno Příjmení]">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E5391C'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+
+<style>
+/* ==========================================================================
+   NÁRODNÍ TECHNICKÁ KNIHOVNA — REFLEKTIVNÍ DENÍK
+   ISKM03 · Filozofická fakulta MU
+   Švýcarský editoriál / International Typographic Style
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PÍSMO
+   General Sans — Fontshare, ITF Free Font License.
+   Ve fonts/ jsou .woff soubory. Chceš-li menší datový objem, stáhni .woff2
+   z https://www.fontshare.com/fonts/general-sans a vlož je do fonts/ pod
+   stejnými názvy. Pravidla níže je načtou automaticky — woff2 má přednost,
+   woff zůstává jako záloha.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-Regular.woff2') format('woff2'),
+       url('fonts/GeneralSans-Regular.woff')  format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-Medium.woff2') format('woff2'),
+       url('fonts/GeneralSans-Medium.woff')  format('woff');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-Semibold.woff2') format('woff2'),
+       url('fonts/GeneralSans-Semibold.woff')  format('woff');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-Bold.woff2') format('woff2'),
+       url('fonts/GeneralSans-Variable.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. PROMĚNNÉ
+   -------------------------------------------------------------------------- */
+:root {
+  /* — písmo — */
+  --sans:  'General Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono:  'JetBrains Mono', 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --serif: 'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* — typografická škála, modulární poměr 1.333 — */
+  --s-1: 0.75rem;
+  --s0:  1rem;
+  --s1:  1.333rem;
+  --s2:  1.777rem;
+  --s3:  2.369rem;
+  --s4:  3.157rem;
+  --s5:  4.209rem;
+
+  --text: 1.1875rem;                     /* 19 px — běžná sazba */
+  --h1:   clamp(4.5rem, 12vw, 11rem);
+  --h2:   clamp(2.369rem, 5.2vw, 4.209rem);
+  --h3:   clamp(1.45rem, 2.4vw, 1.777rem);
+  --code: clamp(2.6rem, 4.6vw, 4.209rem);
+  --measure: 65ch;
+
+  /* — barvy, světlý režim — */
+  --paper:       #F5F6F4;
+  --paper-sunk:  #EDEEEB;
+  --ink:         #111315;
+  --mute:        #6B7075;
+  --rule:        #D4D7D2;
+  --rule-strong: #B3B7B1;
+  --signal:      #E5391C;   /* velké prvky, linky, rámečky */
+  --signal-text: #B52E12;   /* drobný text — kontrast WCAG AA */
+  --signal-sunk: #FBE9E5;
+
+  /* — rozměry — */
+  --maxw:   1320px;
+  --pad:    clamp(16px, 4vw, 48px);
+  --gap:    clamp(16px, 2vw, 28px);
+  --bar:    56px;
+  --rhythm: clamp(4rem, 9vw, 9rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:       #101214;
+    --paper-sunk:  #171A1C;
+    --ink:         #E8E9E6;
+    --mute:        #989DA1;
+    --rule:        #292C2F;
+    --rule-strong: #3C4044;
+    --signal:      #FF5A36;
+    --signal-text: #FF6E4D;
+    --signal-sunk: #241512;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. ZÁKLAD
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--text);
+  font-weight: 400;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Pojistka proti vodorovnému scrollu. Záměrně `clip`, ne `hidden`:
+     `hidden` by z body udělalo scroll kontejner a rozbilo position: sticky
+     u horní lišty i u kódů otázek. */
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--signal-text); text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+::selection { background: var(--signal); color: #fff; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--ink); color: var(--paper);
+  padding: 0.6em 1em;
+  font-family: var(--mono); font-size: var(--s-1);
+}
+.skip:focus { left: 0; }
+
+/* --------------------------------------------------------------------------
+   4. LEPIVÁ HORNÍ LIŠTA
+   -------------------------------------------------------------------------- */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.bar-in {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  min-height: var(--bar);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--gap);
+}
+.bar-id {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar-right { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 28px); }
+.bar-nav { display: flex; gap: clamp(12px, 1.6vw, 24px); }
+.bar-nav a {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  white-space: nowrap;
+  padding-block: 2px;
+  border-bottom: 1px solid transparent;
+}
+.bar-nav a:hover {
+  color: var(--signal-text);
+  text-decoration: none;
+  border-bottom-color: currentColor;
+}
+.bar-nav a[aria-current="true"] {
+  color: var(--signal-text);
+  border-bottom-color: var(--signal);
+}
+
+.counter {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+  white-space: nowrap;
+  border: 1px solid var(--signal);
+  padding: 0.3em 0.6em;
+}
+.counter[data-done="true"] { color: var(--mute); border-color: var(--rule); }
+
+@media (max-width: 900px) { .bar-nav { display: none; } }
+
+/* --------------------------------------------------------------------------
+   5. ČÁSTI A LINKY
+   -------------------------------------------------------------------------- */
+main { counter-reset: part fig; }
+
+.part {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--rhythm);
+  scroll-margin-top: calc(var(--bar) + 8px);
+}
+.part-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.part-no {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--signal-text);
+  margin-bottom: 0.9rem;
+}
+.part-no::before {
+  counter-increment: part;
+  content: counter(part, decimal-leading-zero) " / ";
+}
+.part h2 {
+  font-size: var(--h2);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+}
+.part-lede {
+  font-family: var(--mono);
+  font-size: var(--s0);
+  color: var(--mute);
+  margin-top: 1.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. TITULNÍ PLOCHA
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-top: clamp(3.5rem, 9vw, 8rem);
+  padding-bottom: var(--rhythm);
+}
+.hero-over {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hero h1 {
+  font-size: var(--h1);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+.hero h1 .ln {
+  display: block;
+  white-space: nowrap;
+  animation: rise 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.hero h1 .ln:nth-child(1) { animation-delay: 0.04s; }
+.hero h1 .ln:nth-child(2) { animation-delay: 0.12s; }
+.hero h1 .ln:nth-child(3) { animation-delay: 0.20s; }
+.hero h1 .ln:last-child { color: var(--mute); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.3em); }
+}
+
+.hero-sub {
+  font-size: clamp(1.333rem, 2.6vw, 1.777rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-top: clamp(1.8rem, 4vw, 3rem);
+  animation: rise 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: 0.3s;
+}
+
+.hero-meta {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+}
+.hero-meta > div {
+  padding: 1.3rem 1.1rem 1.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-meta dt {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 0.5rem;
+}
+.hero-meta dd {
+  font-size: var(--s0);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* úzké displeje: obří titulek nesmí přetéct */
+@media (max-width: 430px) { :root { --h1: 3.3rem; } }
+
+/* --------------------------------------------------------------------------
+   7. OBSAH (generuje JS)
+   -------------------------------------------------------------------------- */
+.toc { counter-reset: toc; }
+.toc > li { counter-increment: toc; border-top: 1px solid var(--rule); }
+.toc > li:last-child { border-bottom: 1px solid var(--rule); }
+.toc > li > a {
+  display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 0.85rem 0;
+  font-size: var(--s1);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.toc > li > a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: 0 0 2.5em;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  color: var(--signal-text);
+}
+.toc > li > a:hover { color: var(--signal-text); text-decoration: none; }
+
+.toc-sub {
+  padding: 0 0 1rem clamp(1rem, 3vw, 4.1rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.1rem 2rem;
+}
+.toc-sub a {
+  display: block;
+  padding: 0.3rem 0;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.toc-sub a:hover { color: var(--signal-text); text-decoration: none; }
+
+.toc-note {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--mute);
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. OTÁZKA — dvousloupcový blok
+   -------------------------------------------------------------------------- */
+.q {
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(2.8rem, 6vw, 5.5rem);
+  scroll-margin-top: calc(var(--bar) + 8px);
+}
+.q-side {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: calc(var(--bar) + 28px);
+  align-self: start;
+}
+.q-code {
+  font-size: var(--code);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  color: var(--signal);
+}
+.q-topic {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-top: 1rem;
+}
+.q-body { grid-column: 4 / span 9; }
+.q-body > * + * { margin-top: clamp(1.6rem, 2.6vw, 2.4rem); }
+.q-body h3 {
+  font-size: var(--h3);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+}
+
+.subq {
+  max-width: var(--measure);
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(1rem, 2vw, 1.6rem);
+}
+.subq li {
+  position: relative;
+  padding-left: 1.3em;
+  font-size: var(--s0);
+  line-height: 1.55;
+  color: var(--mute);
+}
+.subq li + li { margin-top: 0.55em; }
+.subq li::before { content: "—"; position: absolute; left: 0; color: var(--rule-strong); }
+
+@media (max-width: 860px) {
+  .q { grid-template-columns: 1fr; }
+  .q-side {
+    grid-column: 1 / -1;
+    position: static;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.85em;
+  }
+  .q-code { font-size: var(--s3); }
+  .q-topic { margin-top: 0; }
+  .q-body { grid-column: 1 / -1; }
+}
+
+/* --------------------------------------------------------------------------
+   9. KOMPONENTA „DOPLNIT“
+   -------------------------------------------------------------------------- */
+.todo {
+  border: 1px dashed var(--signal);
+  background: var(--signal-sunk);
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+  max-width: var(--measure);
+}
+.todo-label {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+}
+.todo-hint {
+  font-size: var(--s0);
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. CITACE A OPORA VE ZDROJI
+   -------------------------------------------------------------------------- */
+blockquote.src {
+  max-width: var(--measure);
+  border-left: 2px solid var(--signal);
+  padding-left: clamp(1rem, 2vw, 1.6rem);
+}
+blockquote.src p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--s1);
+  line-height: 1.5;
+}
+blockquote.src footer { margin-top: 0.8rem; }
+blockquote.src cite {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-style: normal;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+}
+.support {
+  max-width: var(--measure);
+  font-size: var(--s0);
+  line-height: 1.5;
+  color: var(--mute);
+}
+.support-k {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. FOTOGRAFIE
+   -------------------------------------------------------------------------- */
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--gap);
+}
+figure { counter-increment: fig; }
+
+.ph {
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-sunk);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(0.9rem, 1.6vw, 1.3rem);
+}
+.ph-label {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+}
+.ph-text {
+  font-size: var(--s0);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--mute);
+  max-width: 24ch;
+}
+figcaption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  max-width: 44ch;
+}
+figcaption::before {
+  content: "Obr. " counter(fig) ": ";
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--signal-text);
+}
+
+/* --------------------------------------------------------------------------
+   12. AUDIO PŘEHRÁVAČ
+   -------------------------------------------------------------------------- */
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--gap) clamp(2rem, 5vw, 5rem);
+}
+.player { border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+.player-no {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--signal-text);
+}
+.player h3 {
+  font-size: var(--s2);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-top: 0.5rem;
+}
+.player-ui {
+  margin-top: 1.8rem;
+  display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+.player-btn {
+  flex: 0 0 auto;
+  min-width: 7.6em;
+  padding: 0.85em 1.3em;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.player-btn:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+.player-btn:disabled {
+  background: transparent; color: var(--mute);
+  border-color: var(--rule); cursor: not-allowed;
+}
+
+.player-track {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 22px;
+  display: flex; align-items: center;
+  cursor: pointer;
+}
+.player-rail { position: relative; width: 100%; height: 1px; background: var(--rule-strong); }
+.player-fill {
+  position: absolute; left: 0; top: 0;
+  width: 0%; height: 1px;
+  background: var(--signal);
+}
+.player-fill::after {
+  content: "";
+  position: absolute; right: -1px; top: -4px;
+  width: 2px; height: 9px;
+  background: var(--signal);
+}
+.player-time {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.player-missing {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.04em;
+  color: var(--signal-text);
+  margin-top: 1rem;
+  border: 1px dashed var(--signal);
+  padding: 0.7em 0.9em;
+}
+.player-meta { margin-top: 1.8rem; border-top: 1px solid var(--rule); }
+.player-meta > div {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+}
+.player-meta dt {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.player-meta dd { font-weight: 500; text-align: right; }
+.player .todo { margin-top: 1.5rem; }
+
+/* --------------------------------------------------------------------------
+   13. KARTA PERSONY / VÝHODY-NEVÝHODY / VLASTNÍ OTÁZKY
+   -------------------------------------------------------------------------- */
+.card { border: 1px solid var(--ink); max-width: var(--measure); }
+.card > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) 1fr;
+  gap: 1rem;
+  padding: 0.95rem clamp(1rem, 2vw, 1.4rem);
+}
+.card > div + div { border-top: 1px solid var(--rule); }
+.card dt {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding-top: 0.15em;
+}
+.card dd { font-weight: 500; letter-spacing: -0.01em; }
+@media (max-width: 560px) { .card > div { grid-template-columns: 1fr; gap: 0.35rem; } }
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--gap);
+}
+.duo h4 {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+.duo .todo { max-width: none; }
+
+.own-q {
+  font-size: var(--s1);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  max-width: var(--measure);
+}
+.own-q span {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+  margin-bottom: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   14. ZDROJE
+   -------------------------------------------------------------------------- */
+.refs { counter-reset: ref; max-width: 80ch; border-top: 1px solid var(--ink); }
+.refs li {
+  counter-increment: ref;
+  display: grid;
+  grid-template-columns: 2.8em 1fr;
+  gap: 0.5rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--s0);
+  line-height: 1.5;
+}
+.refs li::before {
+  content: "[" counter(ref) "]";
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  color: var(--signal-text);
+  padding-top: 0.2em;
+}
+.refs em { font-style: normal; color: var(--mute); }
+
+.sugg {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border: 1px solid var(--signal);
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  max-width: 80ch;
+}
+.sugg-head {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--signal);
+}
+.sugg ol { counter-reset: sug; }
+.sugg li {
+  counter-increment: sug;
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  font-size: var(--s0);
+  line-height: 1.5;
+}
+.sugg li + li { border-top: 1px solid var(--rule); }
+.sugg li::before {
+  content: counter(sug) ".";
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--mute);
+  padding-top: 0.2em;
+}
+.verify {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+  white-space: nowrap;
+}
+.sugg-foot { margin-top: 1.4rem; }
+
+/* --------------------------------------------------------------------------
+   15. KOLOFON
+   -------------------------------------------------------------------------- */
+.colophon {
+  border-top: 1px solid var(--ink);
+  padding-block: var(--rhythm) clamp(3rem, 6vw, 5rem);
+}
+.colophon h2 {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.colophon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+}
+.colophon h3 {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.colophon p { font-size: 0.9375rem; line-height: 1.55; color: var(--mute); }
+.colophon p + p { margin-top: 0.6rem; }
+.colophon-end {
+  margin-top: var(--rhythm);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 0.8rem 2rem;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* --------------------------------------------------------------------------
+   16. POHYB — vypnutý na přání systému
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   17. TISK — černobíle, bez lišty a přehrávačů, s viditelnými URL
+   -------------------------------------------------------------------------- */
+@media print {
+  @page { margin: 18mm 16mm; }
+
+  :root {
+    --paper: #fff;
+    --paper-sunk: #fff;
+    --ink: #000;
+    --mute: #333;
+    --rule: #bbb;
+    --rule-strong: #888;
+    --signal: #000;
+    --signal-text: #000;
+    --signal-sunk: #fff;
+    --text: 10.5pt;
+    --h1: 34pt;
+    --h2: 19pt;
+    --h3: 13pt;
+    --code: 15pt;
+    --rhythm: 1.6rem;
+    --gap: 10px;
+    --measure: none;
+  }
+
+  body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.45; }
+
+  .bar, .player-ui, .player-missing, .skip, .toc-note, .counter { display: none !important; }
+
+  .hero { padding-top: 0; }
+  .hero h1 .ln:last-child { color: #000; }
+  .q-side { position: static; }
+  .part { padding-block: 1.4rem; border-top: 1px solid #000; }
+  .todo { border: 1px dashed #000; background: #fff; }
+  .ph { background: #fff; border: 1px solid #888; }
+
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  figure, blockquote, .todo, .card, .player { break-inside: avoid; page-break-inside: avoid; }
+
+  /* viditelné URL u odkazů */
+  a { text-decoration: underline; }
+  .refs a::after, .sugg a::after, .colophon a::after {
+    content: " <" attr(href) ">";
+    font-family: var(--mono);
+    font-size: 8pt;
+    word-break: break-all;
+  }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+
+<!-- ======================================================================
+     LEPIVÁ HORNÍ LIŠTA
+     ====================================================================== -->
+<header class="bar">
+  <div class="bar-in">
+    <p class="bar-id">ISKM03 / Reflektivní deník — NTK</p>
+    <div class="bar-right">
+      <nav class="bar-nav" aria-label="Části deníku">
+        <a href="#obsah">Obsah</a>
+        <a href="#uvod">Úvod</a>
+        <a href="#zvuk">Zvuk</a>
+        <a href="#blok-a">Blok A</a>
+        <a href="#blok-b">Blok B</a>
+        <a href="#zaver">Závěr</a>
+        <a href="#zdroje">Zdroje</a>
+      </nav>
+      <p class="counter" id="counter" aria-live="polite">Zbývá doplnit: <span id="counter-n">0</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ====================================================================
+       TITULNÍ PLOCHA
+       ==================================================================== -->
+  <section class="hero wrap" aria-labelledby="titul">
+    <p class="hero-over">ISKM03 · Úkol 1 · Reflektivní výzva — Knihovna</p>
+
+    <h1 id="titul">
+      <span class="ln">Národní</span>
+      <span class="ln">technická</span>
+      <span class="ln">knihovna</span>
+    </h1>
+
+    <p class="hero-sub">Reflektivní deník z návštěvy</p>
+
+    <dl class="hero-meta">
+      <div><dt>Autorka</dt><dd>[Jméno Příjmení]</dd></div>
+      <div><dt>UČO</dt><dd>[…]</dd></div>
+      <div><dt>Předmět</dt><dd>ISKM03 – Literatura, knihovní procesy a trh</dd></div>
+      <div><dt>Vyučující</dt><dd>[…]</dd></div>
+      <div><dt>Datum návštěvy</dt><dd>[…]</dd></div>
+      <div><dt>Místo</dt><dd>[adresa NTK – doplnit]</dd></div>
+      <div><dt>Forma</dt><dd>[individuální / skupinová návštěva]</dd></div>
+    </dl>
+  </section>
+
+  <!-- ====================================================================
+       OBSAH — generuje JavaScript ze sekcí s atributem data-toc
+       ==================================================================== -->
+  <section class="part wrap" id="obsah" aria-labelledby="obsah-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="obsah-h">Obsah</h2>
+    </div>
+    <div id="toc"></div>
+    <p class="toc-note">Obsah se vytváří automaticky ze sekcí deníku. Smažeš-li otázku, zmizí i z obsahu.</p>
+    <noscript><p class="toc-note">Obsah se generuje JavaScriptem. Jednotlivé části najdeš při procházení stránky.</p></noscript>
+  </section>
+
+  <!-- ====================================================================
+       ÚVOD A METODIKA
+       ==================================================================== -->
+  <section class="part wrap" id="uvod" data-toc="Úvod a metodika" aria-labelledby="uvod-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="uvod-h">Úvod a metodika</h2>
+      <p class="part-lede">Rámec návštěvy: volba knihovny, průběh, zvolená persona, vznik dokumentace.</p>
+    </div>
+
+    <div class="grid">
+      <div class="q-body">
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · VOLBA KNIHOVNY</p>
+          <p class="todo-hint">Napiš, proč jsi zvolila právě NTK: co tě na ní zajímalo, jaký vztah k ní máš, co jsi od návštěvy očekávala.</p>
+        </div>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · PRŮBĚH NÁVŠTĚVY</p>
+          <p class="todo-hint">Kdy návštěva proběhla (datum a čas), jak dlouho trvala a v jakém režimu — samostatně, s doprovodem, s komentovanou prohlídkou.</p>
+        </div>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · PROŠLÉ PROSTORY</p>
+          <p class="todo-hint">Vyjmenuj prostory, kterými jsi prošla, v pořadí, jak jsi je navštívila. Uveď, kam ses nedostala a proč.</p>
+        </div>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ZVOLENÁ PERSONA</p>
+          <p class="todo-hint">Uveď, jakou personu jsi pro otázku A7 zvolila a proč právě ji. Stručně popiš její situaci a potřeby.</p>
+        </div>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · VZNIK FOTEK A NAHRÁVEK</p>
+          <p class="todo-hint">Jak dokumentace vznikla: čím jsi fotila a nahrávala, kdy, zda jsi měla souhlas knihovny a jak jsi řešila soukromí návštěvníků.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       ZVUKOVÁ KRAJINA
+       ==================================================================== -->
+  <section class="part wrap" id="zvuk" data-toc="Zvuková krajina" aria-labelledby="zvuk-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="zvuk-h">Zvuková krajina</h2>
+      <p class="part-lede">Dvě nahrávky ze dvou akustických režimů budovy.</p>
+    </div>
+
+    <div class="players">
+
+      <!-- ===== NAHRÁVKA 01 · START ===== -->
+      <article class="player" data-player>
+        <p class="player-no">01</p>
+        <h3>Vstupní hala / atrium</h3>
+
+        <div class="player-ui">
+          <button type="button" class="player-btn" data-toggle
+                  aria-label="Přehrát nahrávku: Vstupní hala / atrium">Přehrát</button>
+          <div class="player-track" data-track role="slider" tabindex="0"
+               aria-label="Pozice v nahrávce: Vstupní hala / atrium"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00">
+            <div class="player-rail"><div class="player-fill" data-fill></div></div>
+          </div>
+          <p class="player-time"><span data-cur>00:00</span> / <span data-dur>00:00</span></p>
+        </div>
+
+        <p class="player-missing" data-missing hidden>Nahrávka zatím není nahraná</p>
+        <audio data-audio preload="metadata" src="audio/hala.mp3"></audio>
+
+        <dl class="player-meta">
+          <div><dt>Místo</dt><dd>[konkrétní místo v hale]</dd></div>
+          <div><dt>Datum a čas</dt><dd>[datum], [čas]</dd></div>
+          <div><dt>Délka</dt><dd>[mm:ss]</dd></div>
+        </dl>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · REFLEXE AKUSTIKY</p>
+          <p class="todo-hint">Co je v nahrávce slyšet a jak to působí. Jak akustika haly ovlivňuje well-being a soustředění: dozvuk, hovor, kroky, technika.</p>
+        </div>
+      </article>
+      <!-- ===== NAHRÁVKA 01 · KONEC ===== -->
+
+      <!-- ===== NAHRÁVKA 02 · START ===== -->
+      <article class="player" data-player>
+        <p class="player-no">02</p>
+        <h3>Studovna</h3>
+
+        <div class="player-ui">
+          <button type="button" class="player-btn" data-toggle
+                  aria-label="Přehrát nahrávku: Studovna">Přehrát</button>
+          <div class="player-track" data-track role="slider" tabindex="0"
+               aria-label="Pozice v nahrávce: Studovna"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00">
+            <div class="player-rail"><div class="player-fill" data-fill></div></div>
+          </div>
+          <p class="player-time"><span data-cur>00:00</span> / <span data-dur>00:00</span></p>
+        </div>
+
+        <p class="player-missing" data-missing hidden>Nahrávka zatím není nahraná</p>
+        <audio data-audio preload="metadata" src="audio/studovna.mp3"></audio>
+
+        <dl class="player-meta">
+          <div><dt>Místo</dt><dd>[která studovna, podlaží]</dd></div>
+          <div><dt>Datum a čas</dt><dd>[datum], [čas]</dd></div>
+          <div><dt>Délka</dt><dd>[mm:ss]</dd></div>
+        </dl>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · REFLEXE AKUSTIKY</p>
+          <p class="todo-hint">Porovnej ticho studovny s halou. Je ticho příjemné, nebo tísnivé? Co ruší? Jak to ovlivňuje práci a pocit bezpečí v prostoru?</p>
+        </div>
+      </article>
+      <!-- ===== NAHRÁVKA 02 · KONEC ===== -->
+
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       BLOK A — OTÁZKY K NÁVŠTĚVĚ KNIHOVNY
+       ==================================================================== -->
+  <section class="part wrap" id="blok-a" data-toc="Blok A — Otázky k návštěvě knihovny" aria-labelledby="blok-a-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="blok-a-h">Blok A — Otázky k návštěvě knihovny</h2>
+      <p class="part-lede">Povinně min. 6 otázek.</p>
+    </div>
+
+    <!-- ===== A1 · START ===== -->
+    <section class="q grid" id="a1" data-toc="A1 · Prostor" aria-labelledby="a1-h">
+      <div class="q-side">
+        <p class="q-code">A1</p>
+        <p class="q-topic">Prostor</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a1-h">Jak vnímáte prostorové uspořádání knihovny?</h3>
+
+        <ul class="subq">
+          <li>Z pohledu funkčnosti, informačních a knihovních služeb, well-beingu a komunitní funkce knihovny.</li>
+          <li>Jaký vliv má uspořádání na prostředí pro studium a práci?</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Popiš orientaci v budově: vstup, centrální prostor, rozdělení podlaží, tiché a týmové zóny, místa k odpočinku. Zhodnoť, co pro studium funguje a co ne (hluk, světlo, navigace, dostupnost míst).</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> např. koncept „třetího místa“ (Oldenburg) nebo literatura o knihovní architektuře.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- Hotovou fotku vlož takto a placeholder pod tím smaž:
+                 <img src="img/a1-centralni-prostor.jpg" alt="Centrální prostor NTK s galeriemi a studijními místy."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Celkový pohled do centrálního prostoru</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+          <figure>
+            <!-- <img src="img/a1-studijni-zona.jpg" alt="Studijní zóna s pracovními stoly."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Studijní zóna</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A1 · KONEC ===== -->
+
+    <!-- ===== A2 · START ===== -->
+    <section class="q grid" id="a2" data-toc="A2 · Fond a akvizice" aria-labelledby="a2-h">
+      <div class="q-side">
+        <p class="q-code">A2</p>
+        <p class="q-topic">Fond a akvizice</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a2-h">Jak reflektujete akviziční politiku knihovny?</h3>
+
+        <ul class="subq">
+          <li>Chybí, nebo naopak přebývá ve fondu nějaká zásadní část? Z jakého důvodu?</li>
+          <li>Proč knihovna stále uchovává či vystavuje např. fond CD a DVD? Má ještě praktické využití? Jaké?</li>
+          <li>Viděl/a jste v knihovně zajímavé nebo unikátní sbírky? Jaký je jejich význam?</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Vyjdi z profilu fondu a z toho, co jsi viděla ve volném výběru. Porovnej, co knihovna o svých fondech a sbírkách uvádí na webu, s vlastním dojmem.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> metodika k budování fondu nebo dokumenty knihovny o akviziční politice.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a2-volny-vyber.jpg" alt="Regály volného výběru."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Regály volného výběru</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+          <figure>
+            <!-- <img src="img/a2-sbirka.jpg" alt="Zajímavá sbírka nebo fond nosičů."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Zajímavá sbírka nebo fond nosičů</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A2 · KONEC ===== -->
+
+    <!-- ===== A3 · START ===== -->
+    <section class="q grid" id="a3" data-toc="A3 · Návštěvnost" aria-labelledby="a3-h">
+      <div class="q-side">
+        <p class="q-code">A3</p>
+        <p class="q-topic">Návštěvnost</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a3-h">Co by knihovna mohla udělat pro zvýšení návštěvnosti určité cílové skupiny?</h3>
+
+        <ul class="subq">
+          <li>Navrhněte 2–3 konkrétní kroky s ohledem na funkci, prostory a návštěvníky knihovny.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Vyber jednu cílovou skupinu a navrhni 2–3 realistické kroky. U každého napiš, proč by fungoval.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> Koncepce rozvoje knihoven nebo příklady dobré praxe ze zahraničí.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a3-misto.jpg" alt="Místo, kde by navržený krok mohl probíhat."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Místo, kde by navržený krok mohl probíhat</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A3 · KONEC ===== -->
+
+    <!-- ===== A4 · START ===== -->
+    <section class="q grid" id="a4" data-toc="A4 · Role knihovny" aria-labelledby="a4-h">
+      <div class="q-side">
+        <p class="q-code">A4</p>
+        <p class="q-topic">Role knihovny</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a4-h">Jaká je role knihovnictví v dané knihovně a jak pomáhá uživatelům s jejich potřebami?</h3>
+
+        <ul class="subq">
+          <li>Odpovídejte s ohledem na velikost a typ knihovny.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zařaď knihovnu podle typu a popiš, komu slouží a jakými službami. Doplň, co z toho jsi na místě skutečně viděla.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> knihovní zákon (typy knihoven), výroční zpráva knihovny.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a4-informacni-pult.jpg" alt="Informační pult knihovny."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Informační pult nebo místo konzultací</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A4 · KONEC ===== -->
+
+    <!-- ===== A5 · START ===== -->
+    <section class="q grid" id="a5" data-toc="A5 · Přístup k internetu" aria-labelledby="a5-h">
+      <div class="q-side">
+        <p class="q-code">A5</p>
+        <p class="q-topic">Přístup k internetu</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a5-h">Měla by knihovna ve svém řádu omezovat přístup některých skupin lidí (např. malých dětí) k počítačům a internetu?</h3>
+
+        <ul class="subq">
+          <li>Proč ano, proč ne?</li>
+          <li>Konkretizujte odbornými argumenty s oporou v odborných zdrojích.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zaujmi jasné stanovisko a podlož ho. Zvaž rovný přístup k informacím, ochranu dětí a mediální gramotnost. Zjisti, co o přístupu k počítačům říká knihovní řád NTK.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> Manifest IFLA/UNESCO, knihovní zákon (rovný přístup), knihovní řád NTK.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a5-pocitace.jpg" alt="Počítačová pracoviště pro návštěvníky."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Počítačová pracoviště</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A5 · KONEC ===== -->
+
+    <!-- ===== A6 · START ===== -->
+    <section class="q grid" id="a6" data-toc="A6 · Technologie a AI" aria-labelledby="a6-h">
+      <div class="q-side">
+        <p class="q-code">A6</p>
+        <p class="q-topic">Technologie a AI</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a6-h">Jaké technologie a systémy včetně AI knihovna využívá v rámci inkluzivního designu?</h3>
+
+        <ul class="subq">
+          <li>K usnadnění přístupu k informacím.</li>
+          <li>Ke katalogizaci dokumentů.</li>
+          <li>U dalších služeb.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zapiš, co jsi viděla nebo se dozvěděla: vyhledávání v katalogu, samoobslužné výpůjčky a vracení, rezervace míst, tisk a skenování, navigace, pomůcky pro lidi se zdravotním postižením, případně využití AI.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> odborný článek o automatizaci a AI v knihovnách.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a6-samoobsluha.jpg" alt="Samoobslužná stanice pro výpůjčky."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Samoobslužná stanice nebo katalog</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+          <figure>
+            <!-- <img src="img/a6-navigace.jpg" alt="Navigační systém v budově."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Navigační systém v budově</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A6 · KONEC ===== -->
+
+    <!-- ===== A7 · START ===== -->
+    <section class="q grid" id="a7" data-toc="A7 · Persona" aria-labelledby="a7-h">
+      <div class="q-side">
+        <p class="q-code">A7</p>
+        <p class="q-topic">Persona</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a7-h">Popište zážitek z návštěvy knihovny očima někoho jiného.</h3>
+
+        <ul class="subq">
+          <li>Zvolte si personu se specifickými potřebami.</li>
+          <li>Zkoumejte inkluzivitu designu prostor i služeb z její perspektivy (např. člověk na vozíku, dítě, které ještě neumí číst, cizinec, který nemluví česky).</li>
+          <li>Naplňuje knihovna komunitní funkci? Jak?</li>
+        </ul>
+
+        <dl class="card">
+          <div><dt>Persona</dt><dd>[Kdo to je — věk, situace, vztah ke knihovně]</dd></div>
+          <div><dt>Specifické potřeby</dt><dd>[Co potřebuje jinak než běžný návštěvník]</dd></div>
+          <div><dt>Cíl návštěvy</dt><dd>[Co si přišla do knihovny vyřídit]</dd></div>
+        </dl>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Projdi návštěvu krok za krokem očima persony: příchod, vstup, orientace, hledání dokumentu, studium, toalety, odchod. U každého kroku napiš, co jí pomohlo a co ji zastavilo.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> literatura o inkluzivním designu nebo univerzálním přístupu.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a7-bezbarierovy-pristup.jpg" alt="Bezbariérový přístup do budovy."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Bezbariérový přístup nebo navigace</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+          <figure>
+            <!-- <img src="img/a7-prekazka.jpg" alt="Místo, kde persona narazila na překážku."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Místo, kde persona narazila na překážku</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A7 · KONEC ===== -->
+
+    <!-- ===== A8 · START ===== -->
+    <section class="q grid" id="a8" data-toc="A8 · Služba" aria-labelledby="a8-h">
+      <div class="q-side">
+        <p class="q-code">A8</p>
+        <p class="q-topic">Služba</p>
+      </div>
+      <div class="q-body">
+        <h3 id="a8-h">Která služba navštívené knihovny vás zaujala nebo překvapila a proč?</h3>
+
+        <ul class="subq">
+          <li>Odráží se v ní některý z pilířů Koncepce rozvoje knihoven? Který a jak?</li>
+          <li>Argumentujte s oporou v odborném zdroji.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Vyber jednu konkrétní službu, popiš ji a vysvětli, proč tě zaujala. Pak ji přiřaď k pilíři Koncepce a argumentuj citací.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> Koncepce rozvoje knihoven ČR na léta 2021–2027.</p>
+
+        <div class="figs">
+          <figure>
+            <!-- <img src="img/a8-sluzba.jpg" alt="Vybraná služba knihovny v provozu."> -->
+            <div class="ph" aria-hidden="true">
+              <p class="ph-label">Foto · tip</p>
+              <p class="ph-text">Služba v provozu</p>
+            </div>
+            <figcaption>[Popisek]. Foto: [autorka], [datum].</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== A8 · KONEC ===== -->
+
+  </section>
+
+  <!-- ====================================================================
+       BLOK B — KOMPLEXNÍ OTÁZKY
+       ==================================================================== -->
+  <section class="part wrap" id="blok-b" data-toc="Blok B — Komplexní otázky" aria-labelledby="blok-b-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="blok-b-h">Blok B — Komplexní otázky</h2>
+      <p class="part-lede">Povinně min. 4 otázky.</p>
+    </div>
+
+    <!-- ===== B1 · START ===== -->
+    <section class="q grid" id="b1" data-toc="B1 · Digitální věk" aria-labelledby="b1-h">
+      <div class="q-side">
+        <p class="q-code">B1</p>
+        <p class="q-topic">Digitální věk</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b1-h">Jakým výzvám a příležitostem čelí knihovny v digitálním věku a jakým způsobem se snaží tyto výzvy řešit?</h3>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Pojmenuj 2–3 výzvy (např. e-zdroje a licence, digitalizace, dezinformace, měnící se role knihovníka) a ukaž, jak na ně knihovny reagují. Propoj s tím, co jsi viděla v NTK.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> Koncepce rozvoje knihoven, odborný článek o digitálních službách.</p>
+      </div>
+    </section>
+    <!-- ===== B1 · KONEC ===== -->
+
+    <!-- ===== B2 · START ===== -->
+    <section class="q grid" id="b2" data-toc="B2 · Udržitelnost" aria-labelledby="b2-h">
+      <div class="q-side">
+        <p class="q-code">B2</p>
+        <p class="q-topic">Udržitelnost</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b2-h">Jaké kroky by knihovny mohly či měly podniknout na cestě za udržitelnějším rozvojem svého působení?</h3>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zvaž ekologickou, ekonomickou i sociální udržitelnost: provoz budovy, sdílení věcí, oběh fondu, vzdělávací programy.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> dokumenty IFLA k udržitelnosti a cílům udržitelného rozvoje OSN.</p>
+      </div>
+    </section>
+    <!-- ===== B2 · KONEC ===== -->
+
+    <!-- ===== B3 · START ===== -->
+    <section class="q grid" id="b3" data-toc="B3 · Problém knihoven v ČR" aria-labelledby="b3-h">
+      <div class="q-side">
+        <p class="q-code">B3</p>
+        <p class="q-topic">Problém knihoven v ČR</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b3-h">Co vnímáte jako největší problém knihoven v ČR?</h3>
+
+        <ul class="subq">
+          <li>Můžete využít individuální zkušenost s návštěvou knihovny.</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Vyber jeden problém (financování, personál, vnímání knihoven veřejností, rozdíly mezi regiony…) a podlož ho zdrojem i vlastní zkušeností.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> statistiky knihoven (NIPOS, NK ČR), Koncepce rozvoje knihoven.</p>
+      </div>
+    </section>
+    <!-- ===== B3 · KONEC ===== -->
+
+    <!-- ===== B4 · START ===== -->
+    <section class="q grid" id="b4" data-toc="B4 · Virtuální knihovna" aria-labelledby="b4-h">
+      <div class="q-side">
+        <p class="q-code">B4</p>
+        <p class="q-topic">Virtuální knihovna</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b4-h">Co si myslíte o konceptu „virtuální knihovny“?</h3>
+
+        <ul class="subq">
+          <li>Jak by taková knihovna mohla fungovat?</li>
+          <li>Jaké by měla výhody a nevýhody?</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · MODEL FUNGOVÁNÍ</p>
+          <p class="todo-hint">Popiš, jak by virtuální knihovna fungovala: co by nabízela, komu, kdo by ji provozoval a z čeho by se platila.</p>
+        </div>
+
+        <div class="duo">
+          <div>
+            <h4>Výhody</h4>
+            <div class="todo">
+              <p class="todo-label">DOPLNIT · VÝHODY</p>
+              <p class="todo-hint">Vypiš 3–4 výhody, u každé krátké zdůvodnění.</p>
+            </div>
+          </div>
+          <div>
+            <h4>Nevýhody</h4>
+            <div class="todo">
+              <p class="todo-label">DOPLNIT · NEVÝHODY</p>
+              <p class="todo-hint">Vypiš 3–4 nevýhody, u každé krátké zdůvodnění.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · VLASTNÍ STANOVISKO</p>
+          <p class="todo-hint">Nahradí virtuální knihovna fyzickou, nebo ji doplní? Zaujmi jasné stanovisko a opři ho o předchozí srovnání.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> odborný článek o digitálních knihovnách.</p>
+      </div>
+    </section>
+    <!-- ===== B4 · KONEC ===== -->
+
+    <!-- ===== B5 · START ===== -->
+    <section class="q grid" id="b5" data-toc="B5 · Vzdělávání" aria-labelledby="b5-h">
+      <div class="q-side">
+        <p class="q-code">B5</p>
+        <p class="q-topic">Vzdělávání</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b5-h">Myslíte si, že knihovny by mohly hrát větší roli ve vzdělávání a rozvoji dovedností?</h3>
+
+        <ul class="subq">
+          <li>Jaké inovativní programy nebo služby by do nich mohly být implementovány a proč?</li>
+        </ul>
+
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Navrhni 2–3 programy (např. digitální a informační gramotnost, makerspace, kurzy pro seniory) a vysvětli jejich přínos.</p>
+        </div>
+
+        <blockquote class="src">
+          <p>[Citace nebo parafráze ze zdroje — vlož přesnou formulaci.]</p>
+          <footer><cite>([Příjmení], [rok], s. [X])</cite></footer>
+        </blockquote>
+        <p class="support"><span class="support-k">Opora ve zdroji:</span> Manifest IFLA/UNESCO, Koncepce rozvoje knihoven.</p>
+      </div>
+    </section>
+    <!-- ===== B5 · KONEC ===== -->
+
+    <!-- ===== B6 · START ===== -->
+    <section class="q grid" id="b6" data-toc="B6 · Vlastní otázky" aria-labelledby="b6-h">
+      <div class="q-side">
+        <p class="q-code">B6</p>
+        <p class="q-topic">Vlastní otázky</p>
+      </div>
+      <div class="q-body">
+        <h3 id="b6-h">Jaké další otázky vás během návštěvy napadaly? Dokážete si na ně odpovědět?</h3>
+
+        <p class="own-q"><span>Otázka 1</span>[Tvoje otázka]</p>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zkus si na otázku odpovědět. Pokud odpověď neznáš, napiš, kde bys ji hledala.</p>
+        </div>
+
+        <p class="own-q"><span>Otázka 2</span>[Tvoje otázka]</p>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · ODPOVĚĎ</p>
+          <p class="todo-hint">Zkus si na otázku odpovědět. Pokud odpověď neznáš, napiš, kde bys ji hledala.</p>
+        </div>
+
+        <p class="support"><span class="support-k">Poznámka</span>Zapiš 1–3 vlastní otázky. Pro třetí otázku zkopíruj dvojici „Otázka N“ + blok DOPLNIT, pro jednu otázku jednu dvojici smaž.</p>
+      </div>
+    </section>
+    <!-- ===== B6 · KONEC ===== -->
+
+  </section>
+
+  <!-- ====================================================================
+       ZÁVĚR
+       ==================================================================== -->
+  <section class="part wrap" id="zaver" data-toc="Závěr" aria-labelledby="zaver-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="zaver-h">Závěr</h2>
+    </div>
+
+    <div class="grid">
+      <div class="q-body">
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · HLAVNÍ ZJIŠTĚNÍ</p>
+          <p class="todo-hint">Shrň 3–4 nejdůležitější zjištění z návštěvy. Drž se toho, co ses skutečně dozvěděla, a odkaž na konkrétní otázky výše.</p>
+        </div>
+        <div class="todo">
+          <p class="todo-label">DOPLNIT · OSOBNÍ REFLEXE</p>
+          <p class="todo-hint">Co ti návštěva dala jako studentce informačních studií? Co tě překvapilo, co změnilo tvůj pohled na knihovny, kam by ses chtěla podívat příště?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       POUŽITÉ ZDROJE
+       ==================================================================== -->
+  <section class="part wrap" id="zdroje" data-toc="Použité zdroje" aria-labelledby="zdroje-h">
+    <div class="part-head">
+      <span class="part-no"></span>
+      <h2 id="zdroje-h">Použité zdroje</h2>
+      <p class="part-lede">Citováno podle ČSN ISO 690.</p>
+    </div>
+
+    <ol class="refs">
+      <li><em>[PŘÍJMENÍ, Jméno. Název: podnázev. Vydání. Místo: Vydavatel, rok. ISBN. Dostupné z: URL]</em></li>
+      <li><em>[PŘÍJMENÍ, Jméno. Název: podnázev. Vydání. Místo: Vydavatel, rok. ISBN. Dostupné z: URL]</em></li>
+      <li><em>[PŘÍJMENÍ, Jméno. Název: podnázev. Vydání. Místo: Vydavatel, rok. ISBN. Dostupné z: URL]</em></li>
+      <li><em>[PŘÍJMENÍ, Jméno. Název: podnázev. Vydání. Místo: Vydavatel, rok. ISBN. Dostupné z: URL]</em></li>
+      <li><em>[PŘÍJMENÍ, Jméno. Název: podnázev. Vydání. Místo: Vydavatel, rok. ISBN. Dostupné z: URL]</em></li>
+    </ol>
+
+    <aside class="sugg" aria-labelledby="sugg-h">
+      <h3 class="sugg-head" id="sugg-h">Návrhy zdrojů — před použitím ověř bibliografické údaje</h3>
+      <ol>
+        <li>Koncepce rozvoje knihoven České republiky na léta 2021–2027. Ministerstvo kultury ČR. <span class="verify">[ověřit]</span></li>
+        <li>Manifest IFLA/UNESCO o veřejných knihovnách (2022). <span class="verify">[ověřit]</span></li>
+        <li>Zákon č. 257/2001 Sb., o knihovnách a podmínkách provozování veřejných knihovnických a informačních služeb (knihovní zákon). <span class="verify">[ověřit]</span></li>
+        <li>OLDENBURG, Ray. The Great Good Place. 1989. <span class="verify">[ověřit]</span></li>
+        <li>Knihovní řád a výroční zpráva NTK (web NTK). <span class="verify">[ověřit]</span></li>
+      </ol>
+      <p class="support sugg-foot"><span class="support-k">Pozor</span>Jde o návrhy, ne o hotové citace. Doplň a ověř všechny bibliografické údaje (vydavatele, rok, místo, ISBN, URL i datum citování) a přepiš je do seznamu výše podle ČSN ISO 690.</p>
+    </aside>
+  </section>
+
+</main>
+
+<!-- ======================================================================
+     KOLOFON
+     ====================================================================== -->
+<footer class="colophon wrap">
+  <h2>Kolofon</h2>
+
+  <div class="colophon-grid">
+    <section>
+      <h3>Fotografie</h3>
+      <p>Autorkou všech fotografií je [Jméno Příjmení], pořízeny [datum] v prostorách NTK.</p>
+      <p>[Doplň, zda bylo fotografování v prostorách povoleno a jak bylo ošetřeno soukromí návštěvníků.]</p>
+    </section>
+
+    <section>
+      <h3>Zvukové nahrávky</h3>
+      <p>Nahrávky 01 a 02 pořídila [Jméno Příjmení] dne [datum] na [zařízení].</p>
+      <p>[Doplň, zda bylo nahrávání povoleno a jak byly ošetřeny hlasy třetích osob.]</p>
+    </section>
+
+    <section>
+      <h3>Typografie</h3>
+      <p>General Sans (Indian Type Foundry, ITF Free Font License) pro sazbu i nadpisy.</p>
+      <p>JetBrains Mono pro kódy otázek, metadata a popisky. Newsreader pro citace ze zdrojů.</p>
+    </section>
+
+    <section>
+      <h3>Využití AI</h3>
+      <p>[Prohlášení o využití nástrojů AI — doplň podle požadavků předmětu: které nástroje, k čemu a v jakém rozsahu byly použity.]</p>
+    </section>
+  </div>
+
+  <div class="colophon-end">
+    <p>ISKM03 — Literatura, knihovní procesy a trh</p>
+    <p>Filozofická fakulta Masarykovy univerzity</p>
+    <p>[Jméno Příjmení] · [rok]</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------------------------
+     1. OBSAH — generuje se ze sekcí s atributem data-toc.
+        Smazání otázky obsah samo zkrátí, nic dalšího není potřeba.
+     ---------------------------------------------------------------------- */
+  function buildToc() {
+    var host = document.getElementById('toc');
+    if (!host) return;
+
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+    if (!items.length) return;
+
+    var top = document.createElement('ol');
+    top.className = 'toc';
+
+    var lastTopLi = null;
+    var sub = null;
+
+    items.forEach(function (el) {
+      // hloubka = počet předků, kteří jsou také položkou obsahu
+      var depth = 0;
+      var p = el.parentElement;
+      while (p) {
+        if (p.hasAttribute && p.hasAttribute('data-toc')) depth++;
+        p = p.parentElement;
+      }
+
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + el.id;
+      a.textContent = el.getAttribute('data-toc');
+      li.appendChild(a);
+
+      if (depth === 0) {
+        top.appendChild(li);
+        lastTopLi = li;
+        sub = null;
+      } else if (lastTopLi) {
+        if (!sub) {
+          sub = document.createElement('ol');
+          sub.className = 'toc-sub';
+          lastTopLi.appendChild(sub);
+        }
+        sub.appendChild(li);
+      } else {
+        top.appendChild(li);
+      }
+    });
+
+    host.textContent = '';
+    host.appendChild(top);
+  }
+
+  /* ----------------------------------------------------------------------
+     2. POČÍTADLO „ZBÝVÁ DOPLNIT“ — sčítá všechny bloky .todo
+     ---------------------------------------------------------------------- */
+  function countTodos() {
+    var out = document.getElementById('counter-n');
+    var box = document.getElementById('counter');
+    if (!out) return;
+    var n = document.querySelectorAll('.todo').length;
+    out.textContent = String(n);
+    if (box) box.setAttribute('data-done', n === 0 ? 'true' : 'false');
+  }
+
+  /* ----------------------------------------------------------------------
+     3. AKTIVNÍ ČÁST V LIŠTĚ
+     ---------------------------------------------------------------------- */
+  function trackActive() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.bar-nav a'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var map = {};
+    var targets = [];
+    var live = [];
+
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) { map[id] = a; targets.push(el); live.push(a); }
+      else { a.remove(); }            // odkaz na smazanou sekci sám zmizí
+    });
+
+    if (!targets.length) return;
+
+    var visible = {};
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        visible[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0;
+      });
+
+      var bestId = null, best = 0;
+      Object.keys(visible).forEach(function (id) {
+        if (visible[id] > best) { best = visible[id]; bestId = id; }
+      });
+
+      live.forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (bestId && map[bestId]) map[bestId].setAttribute('aria-current', 'true');
+    }, {
+      rootMargin: '-15% 0px -55% 0px',
+      threshold: [0, 0.05, 0.2, 0.5, 1]
+    });
+
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  /* ----------------------------------------------------------------------
+     4. AUDIO PŘEHRÁVAČ — vlastní, typografický, ovladatelný klávesnicí.
+        Přehrávání startuje jen po kliknutí. Chybějící soubor = hlášení.
+     ---------------------------------------------------------------------- */
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) return '00:00';
+    var m = Math.floor(s / 60);
+    var r = Math.floor(s % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function initPlayer(root) {
+    var audio   = root.querySelector('[data-audio]');
+    var btn     = root.querySelector('[data-toggle]');
+    var track   = root.querySelector('[data-track]');
+    var fill    = root.querySelector('[data-fill]');
+    var curEl   = root.querySelector('[data-cur]');
+    var durEl   = root.querySelector('[data-dur]');
+    var missing = root.querySelector('[data-missing]');
+    if (!audio || !btn) return;
+
+    var label = btn.getAttribute('aria-label') || 'Přehrát nahrávku: nahrávka';
+    var title = label.replace(/^Přehrát nahrávku:\s*/, '');
+    var dead = false;
+
+    function markMissing() {
+      if (dead) return;
+      dead = true;
+      if (missing) missing.hidden = false;
+      btn.disabled = true;
+      btn.textContent = 'Nedostupné';
+      btn.setAttribute('aria-label', 'Nahrávka není dostupná: ' + title);
+      if (track) {
+        track.setAttribute('aria-disabled', 'true');
+        track.removeAttribute('tabindex');
+        track.style.pointerEvents = 'none';
+      }
+    }
+
+    function paint() {
+      var d = audio.duration;
+      var c = audio.currentTime;
+      if (curEl) curEl.textContent = fmt(c);
+      if (durEl) durEl.textContent = fmt(d);
+      var pct = (isFinite(d) && d > 0) ? (c / d) * 100 : 0;
+      if (fill) fill.style.width = pct.toFixed(2) + '%';
+      if (track) {
+        track.setAttribute('aria-valuenow', String(Math.round(pct)));
+        track.setAttribute('aria-valuetext', fmt(c) + ' z ' + fmt(d));
+      }
+    }
+
+    function setBtn(playing) {
+      btn.textContent = playing ? 'Pauza' : 'Přehrát';
+      btn.setAttribute('aria-label',
+        (playing ? 'Pozastavit nahrávku: ' : 'Přehrát nahrávku: ') + title);
+    }
+
+    audio.addEventListener('error', markMissing);
+    audio.addEventListener('loadedmetadata', paint);
+    audio.addEventListener('timeupdate', paint);
+    audio.addEventListener('play',  function () { setBtn(true); });
+    audio.addEventListener('pause', function () { setBtn(false); });
+    audio.addEventListener('ended', function () {
+      setBtn(false); audio.currentTime = 0; paint();
+    });
+
+    // chybějící soubor: některé prohlížeče chybu nehlásí hned
+    if (audio.networkState === 3 /* NETWORK_NO_SOURCE */) markMissing();
+    window.setTimeout(function () {
+      if (!isFinite(audio.duration) && audio.readyState === 0) markMissing();
+    }, 2500);
+
+    btn.addEventListener('click', function () {
+      if (dead) return;
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(markMissing);
+      } else {
+        audio.pause();
+      }
+    });
+
+    if (track) {
+      track.addEventListener('click', function (e) {
+        var d = audio.duration;
+        if (!isFinite(d) || d <= 0) return;
+        var b = track.getBoundingClientRect();
+        if (b.width <= 0) return;
+        var r = (e.clientX - b.left) / b.width;
+        audio.currentTime = Math.max(0, Math.min(d, r * d));
+        paint();
+      });
+
+      track.addEventListener('keydown', function (e) {
+        var d = audio.duration;
+        var step = (isFinite(d) && d > 0) ? Math.max(1, d / 20) : 5;
+        var handled = true;
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'ArrowUp':
+            audio.currentTime = Math.min(isFinite(d) ? d : 0, audio.currentTime + step);
+            break;
+          case 'ArrowLeft':
+          case 'ArrowDown':
+            audio.currentTime = Math.max(0, audio.currentTime - step);
+            break;
+          case 'Home':
+            audio.currentTime = 0;
+            break;
+          case 'End':
+            if (isFinite(d)) audio.currentTime = d;
+            break;
+          case ' ':
+          case 'Enter':
+            btn.click();
+            break;
+          default:
+            handled = false;
+        }
+        if (handled) { e.preventDefault(); paint(); }
+      });
+    }
+
+    paint();
+  }
+
+  /* ----------------------------------------------------------------------
+     5. START
+     ---------------------------------------------------------------------- */
+  buildToc();
+  countTodos();
+  trackActive();
+  Array.prototype.slice.call(document.querySelectorAll('[data-player]')).forEach(initPlayer);
+})();
+</script>
+</body>
+</html>
