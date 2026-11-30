@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studijní portfolio — Nela Flosová | KISK FF MU</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Studijní portfolio — Nela Flosová | KISK FF MU">
+    <meta name="description" content="Studijní portfolio Nely Flosové pro Katedru informačních studií a knihovnictví FF MU. Motivace, očekávání, cíle a reflexe předmětů prvního semestru.">
+    <meta name="author" content="Nela Flosova">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nela-flosova.cz/studijni-portfolio.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://nela-flosova.cz/studijni-portfolio.html">
+    <meta property="og:title" content="Studijní portfolio — Nela Flosová | KISK FF MU">
+    <meta property="og:description" content="Motivace, očekávání, cíle a reflexe předmětů prvního semestru na KISKu.">
+    <meta property="og:image" content="https://nela-flosova.cz/mobile_hero.png">
+    <meta property="og:site_name" content="Nela Flosova Portfolio">
+
+    <script>
+        // Immediately apply theme before page renders to prevent flash
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ========================================
+           STUDIJNÍ PORTFOLIO — doplňky ke styles.css
+           ======================================== */
+
+        /* Signální barva jen pro tuhle stránku. Zbytek webu zůstává na #ff3333.
+           Ve tmavém režimu je #0000D2 na černé nečitelná (kontrast 1.8:1),
+           proto světlejší odstín téže modré — kontrast 5.8:1. */
+        :root {
+            --accent-color: #0000D2;
+        }
+
+        :root[data-theme="dark"] {
+            --accent-color: #7B7BFF;
+        }
+
+        /* Hero — víceslovný titulek se musí zalomit */
+        .hero-title.stacked {
+            white-space: normal;
+            font-size: clamp(44px, 8.5vw, 118px);
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            max-width: 14ch;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs) var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+            font-size: var(--text-small);
+            color: var(--tertiary-text);
+        }
+
+        .hero-meta span::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            margin-right: 10px;
+            vertical-align: 3px;
+        }
+
+        /* Odpovědi na čtyři povinné otázky — stejný vzor jako .service-item */
+        .qa-lead {
+            font-size: var(--h3-size);
+            font-weight: 400;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            color: var(--text-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .qa-list p + p {
+            margin-top: var(--spacing-md);
+        }
+
+        .qa-list ul {
+            list-style: none;
+            padding: 0;
+            margin-top: var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .qa-list ul li {
+            position: relative;
+            padding-left: 22px;
+            color: var(--secondary-text);
+            font-size: var(--text-base);
+            line-height: 1.5;
+        }
+
+        .qa-list ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* ----------------------------------------
+           Tmavý pás — stejný jazyk jako .dark-footer na home page
+           ---------------------------------------- */
+        /* ----------------------------------------
+           Tmavý pás "PROČ KISK".
+           Používá PŘÍMO třídy ze Services (.services-list, .service-item,
+           .service-name, .service-details, .service-description), takže
+           layout, paddingy i velikosti textu jsou doslova totéž CSS.
+           Tady se mění jen dvě věci: barvy pro tmavé pozadí a vypnutá
+           interaktivita (hover, cursor, rozbalování popisu).
+           ---------------------------------------- */
+        .dark-band {
+            background-color: #1a1a1a;
+            border-radius: 40px;
+            margin: 0 24px var(--spacing-3xl);
+        }
+
+        /* Barvy */
+        .dark-band .section-title,
+        .dark-band .service-name {
+            color: #ffffff;
+        }
+
+        .dark-band .service-item {
+            border-top-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .dark-band .service-item:last-child {
+            border-bottom-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .dark-band .service-description {
+            color: #d1d1d1;
+        }
+
+        /* Vypnutá interaktivita */
+        .dark-band .service-item {
+            cursor: default;
+        }
+
+        .dark-band .service-item:hover {
+            padding: var(--spacing-lg) 0 var(--spacing-xl);
+            margin: 0;
+        }
+
+        /* styles.css má pro ≤1024px vlastní padding i hover — drž hover i tam
+           na základních hodnotách, aby se blok při přejetí nehýbal */
+        @media (max-width: 1024px) {
+            .dark-band .service-item:hover {
+                padding: 20px 0;
+            }
+        }
+
+        .dark-band .service-item:hover .service-name {
+            transform: none;
+        }
+
+        /* Popis se nerozbaluje — je vidět celý */
+        .dark-band .service-description {
+            max-height: none;
+        }
+
+        /* Dva odstavce pod sebou (Motivace) */
+        .dark-band .service-description + .service-description {
+            margin-top: var(--spacing-md);
+        }
+
+        /* Odrážky v Očekávání — nesou .service-description, takže mají
+           stejný font i velikost jako ostatní text */
+        .dark-band ul.service-description {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .dark-band ul.service-description li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .dark-band ul.service-description li + li {
+            margin-top: 8px;
+        }
+
+        .dark-band ul.service-description li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Větší vzdušnost nad nadpisem Reflexe. Odstup pod nadpisem je
+           stejný jako mezi hero a mřížkou na stránce Projects:
+           80 px zdola + 80 px z .projects-container = 160 px. */
+        .reflexe-head {
+            padding-top: clamp(48px, 9vw, 150px);
+            padding-bottom: var(--spacing-3xl);
+        }
+
+        /* Velký nadpis sekce */
+        .big-heading {
+            grid-column: 1 / 4;
+            font-size: clamp(40px, 7vw, 104px);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            color: var(--text-color);
+        }
+
+        /* Štítek skupiny předmětů */
+        .group-head {
+            grid-column: 1 / 4;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--spacing-lg);
+        }
+
+        .group-head h2 {
+            font-size: var(--h3-size);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .group-head .group-count {
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--tertiary-text);
+            white-space: nowrap;
+        }
+
+        /* Karta předmětu — vizuálně shodná s .project-card, ale bez odkazu */
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .course-card .project-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: var(--placeholder-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-card .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Zástupný obal, dokud není cover — kód předmětu velkým písmem */
+        .cover-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            color: var(--placeholder-text);
+            user-select: none;
+        }
+
+        .course-card .project-tags {
+            font-size: var(--text-xs);
+            color: var(--tertiary-text);
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-card h3 {
+            font-size: clamp(20px, 1.6vw, 28px);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-color);
+        }
+
+        .course-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--tertiary-text);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: 5px 12px;
+        }
+
+        .course-status::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+
+        .course-status.done::before {
+            background: var(--tertiary-text);
+        }
+
+        /* Plán na další semestr */
+        .plan-list {
+            grid-column: 2 / 4;
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-list li {
+            border-top: 1px solid var(--border-color);
+            padding: var(--spacing-lg) 0;
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: var(--spacing-md);
+            align-items: baseline;
+        }
+
+        .plan-list li:last-child {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .plan-list .plan-num {
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        .plan-list strong {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .plan-list span.plan-body {
+            color: var(--secondary-text);
+            font-size: var(--text-base);
+        }
+
+        /* ----------------------------------------
+           PixelSnow — padající pixelové vločky místo fotky.
+           Rozměry drží původní .image-container (16/9, celá šířka, radius 24px),
+           přidává se jen tmavé noční pozadí, aby vločky byly vidět v obou režimech.
+           ---------------------------------------- */
+        .dark-band {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ----------------------------------------
+           PixelSnow — box s padajícími vločkami.
+           Rozměry dědí z .image-container (16/9, celá šířka mřížky,
+           radius 24px, overflow hidden); přidává se jen vlastní tmavší
+           pozadí, aby vynikl uvnitř tmavé sekce.
+           ---------------------------------------- */
+        /* O stupeň tmavší než sekce (#1a1a1a), aby se box vizuálně oddělil */
+        .dark-band .image-container.snow-host {
+            background-color: #101010;
+            cursor: crosshair;
+        }
+
+        .dark-band .image-container.snow-host canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        /* ----------------------------------------
+           Footer — převzatý z index.html.
+           Bez tříd .letter-reveal a .animate-stagger: ty mají opacity: 0
+           a rozsvítí je až GSAP, který na téhle stránce není.
+           ---------------------------------------- */
+        .dark-footer {
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+            margin-top: 0;
+            border-radius: 40px 40px 0 0;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .footer-name {
+            padding: 40px 0;
+        }
+
+        .footer-title {
+            font-size: clamp(80px, 14vw, 225px);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 0.85;
+            color: #ffffff;
+            margin: 80px 60px;
+            overflow: hidden;
+        }
+
+        .footer-card {
+            background-color: #2a2a2a;
+            border-radius: 30px 30px 0 0;
+            padding: 60px;
+            margin-top: -180px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-heading {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888;
+            margin: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: opacity 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-text {
+            font-size: 16px;
+            color: #d1d1d1;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .dark-footer {
+                padding: 60px 24px 0;
+                border-radius: 30px 30px 0 0;
+            }
+
+            .footer-name {
+                padding: 20px 0;
+            }
+
+            .footer-title {
+                margin: 40px 0;
+            }
+
+            .footer-card {
+                padding: 40px 24px;
+                border-radius: 20px 20px 0 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Zpět na portfolio */
+        .page-foot {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 60px var(--spacing-3xl);
+        }
+
+        /* Šipka ze sekce About na index.html, otočená o 135° — ukazuje doleva.
+           SVG je nedotčené, mění se jen rotace; non-scaling-stroke drží
+           tloušťku čáry na 3 px stejně jako v originále. */
+        .back-arrow {
+            display: block;
+            flex: 0 0 auto;
+            width: 64px;
+            height: 64px;
+            transform: rotate(135deg);
+        }
+
+        .back-arrow svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            stroke: var(--text-color);
+            stroke-width: 3;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        .back-arrow svg line {
+            vector-effect: non-scaling-stroke;
+        }
+
+        @media (max-width: 768px) {
+            .back-arrow {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            border-top: 1px solid var(--text-color);
+            padding-top: var(--spacing-lg);
+            width: 100%;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: var(--text-base);
+            transition: opacity var(--transition-fast);
+        }
+
+        .back-link:hover {
+            opacity: 0.6;
+        }
+
+        @media (max-width: 1024px) {
+            .group-head {
+                grid-column: 1 / -1;
+            }
+
+            .big-heading {
+                grid-column: 1 / -1;
+            }
+
+            .plan-list {
+                grid-column: 1 / -1;
+            }
+
+            .page-foot {
+                padding: 0 40px var(--spacing-2xl);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .dark-band {
+                margin: 0 16px var(--spacing-2xl);
+                border-radius: 28px;
+            }
+
+            .plan-list li {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            .page-foot {
+                padding: 0 24px var(--spacing-xl);
+            }
+        }
+
+        /* Animated Button — shodné s ostatními stránkami */
+        .swirl-button {
+            --duration: 7s;
+            --easing: linear;
+            --c-color-1: rgba(90, 88, 96, 0.6);
+            --c-color-2: rgba(29, 29, 29, 0.7);
+            --c-color-3: rgba(63, 63, 72, 0.6);
+            --c-color-4: rgba(134, 134, 147, 0.5);
+            --c-radial-inner: #2a2a2a;
+            --c-radial-outer: #1a1a1a;
+            --c-color: #fff;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-appearance: none;
+            appearance: none;
+            outline: none;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            position: relative;
+            border-radius: 28px;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 0.01em;
+            line-height: 1.5;
+            color: var(--c-color);
+            background: var(--c-radial-outer);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .swirl-button:before {
+            content: "";
+            pointer-events: none;
+            position: absolute;
+            z-index: 3;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 28px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .swirl-button .wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            min-width: 110px;
+            padding: 10px 20px;
+            background: radial-gradient(circle, var(--c-radial-inner), var(--c-radial-outer) 80%);
+        }
+
+        .swirl-button .wrapper span {
+            display: inline-block;
+            position: relative;
+            letter-spacing: 3%;
+            font-weight: 300;
+            z-index: 1;
+        }
+
+        .swirl-button .wrapper .arrow {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .swirl-button:hover {
+            --duration: 2s;
+            transform: translateY(-1px);
+        }
+
+        .swirl-button:hover .arrow {
+            transform: translate(2px, 2px);
+        }
+
+        .swirl-button .wrapper .circle {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            filter: blur(var(--blur, 8px));
+            background: var(--background, transparent);
+            transform: translate(var(--x, 0), var(--y, 0)) translateZ(0);
+            animation: var(--animation, none) var(--duration) var(--easing) infinite;
+        }
+
+        .swirl-button .wrapper .circle.circle-1,
+        .swirl-button .wrapper .circle.circle-9,
+        .swirl-button .wrapper .circle.circle-10 {
+            --background: var(--c-color-4);
+        }
+
+        .swirl-button .wrapper .circle.circle-3,
+        .swirl-button .wrapper .circle.circle-4 {
+            --background: var(--c-color-2);
+            --blur: 14px;
+        }
+
+        .swirl-button .wrapper .circle.circle-5,
+        .swirl-button .wrapper .circle.circle-6 {
+            --background: var(--c-color-3);
+            --blur: 16px;
+        }
+
+        .swirl-button .wrapper .circle.circle-2,
+        .swirl-button .wrapper .circle.circle-7,
+        .swirl-button .wrapper .circle.circle-8,
+        .swirl-button .wrapper .circle.circle-11,
+        .swirl-button .wrapper .circle.circle-12 {
+            --background: var(--c-color-1);
+            --blur: 12px;
+        }
+
+        .swirl-button .wrapper .circle.circle-1 { --x: 0; --y: -40px; --animation: circle-1; }
+        .swirl-button .wrapper .circle.circle-2 { --x: 92px; --y: 8px; --animation: circle-2; }
+        .swirl-button .wrapper .circle.circle-3 { --x: -12px; --y: -12px; --animation: circle-3; }
+        .swirl-button .wrapper .circle.circle-4 { --x: 80px; --y: -12px; --animation: circle-4; }
+        .swirl-button .wrapper .circle.circle-5 { --x: 12px; --y: -4px; --animation: circle-5; }
+        .swirl-button .wrapper .circle.circle-6 { --x: 56px; --y: 16px; --animation: circle-6; }
+        .swirl-button .wrapper .circle.circle-7 { --x: 8px; --y: 28px; --animation: circle-7; }
+        .swirl-button .wrapper .circle.circle-8 { --x: 28px; --y: -4px; --animation: circle-8; }
+        .swirl-button .wrapper .circle.circle-9 { --x: 20px; --y: -12px; --animation: circle-9; }
+        .swirl-button .wrapper .circle.circle-10 { --x: 64px; --y: 16px; --animation: circle-10; }
+        .swirl-button .wrapper .circle.circle-11 { --x: 4px; --y: 4px; --animation: circle-11; }
+        .swirl-button .wrapper .circle.circle-12 { --blur: 14px; --x: 52px; --y: 4px; --animation: circle-12; }
+
+        @keyframes circle-1 { 33% { transform: translate(0px, 16px) translateZ(0); } 66% { transform: translate(12px, 64px) translateZ(0); } }
+        @keyframes circle-2 { 33% { transform: translate(80px, -10px) translateZ(0); } 66% { transform: translate(72px, -48px) translateZ(0); } }
+        @keyframes circle-3 { 33% { transform: translate(20px, 12px) translateZ(0); } 66% { transform: translate(12px, 4px) translateZ(0); } }
+        @keyframes circle-4 { 33% { transform: translate(76px, -12px) translateZ(0); } 66% { transform: translate(112px, -8px) translateZ(0); } }
+        @keyframes circle-5 { 33% { transform: translate(84px, 28px) translateZ(0); } 66% { transform: translate(40px, -32px) translateZ(0); } }
+        @keyframes circle-6 { 33% { transform: translate(28px, -16px) translateZ(0); } 66% { transform: translate(76px, -56px) translateZ(0); } }
+        @keyframes circle-7 { 33% { transform: translate(8px, 28px) translateZ(0); } 66% { transform: translate(20px, -60px) translateZ(0); } }
+        @keyframes circle-8 { 33% { transform: translate(32px, -4px) translateZ(0); } 66% { transform: translate(56px, -20px) translateZ(0); } }
+        @keyframes circle-9 { 33% { transform: translate(20px, -12px) translateZ(0); } 66% { transform: translate(80px, -8px) translateZ(0); } }
+        @keyframes circle-10 { 33% { transform: translate(68px, 20px) translateZ(0); } 66% { transform: translate(100px, 28px) translateZ(0); } }
+        @keyframes circle-11 { 33% { transform: translate(4px, 4px) translateZ(0); } 66% { transform: translate(68px, 20px) translateZ(0); } }
+        @keyframes circle-12 { 33% { transform: translate(56px, 0px) translateZ(0); } 66% { transform: translate(60px, -32px) translateZ(0); } }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index.html"><img src="logo.svg" alt="Nela Flosova" class="nav-logo" style="height: 30px;"></a>
+            </div>
+            <div class="nav-right">
+                <a href="index.html#intro-section" class="nav-link">About</a>
+                <a href="index.html#services-section" class="nav-link">Services</a>
+                <a href="projects_list.html" class="nav-link">Projects</a>
+                <a href="index.html#contact-section" class="swirl-button">
+                    <div class="wrapper">
+                        <span>Get in touch</span>
+                        <span class="arrow">↘</span>
+                        <div class="circle circle-1"></div>
+                        <div class="circle circle-2"></div>
+                        <div class="circle circle-3"></div>
+                        <div class="circle circle-4"></div>
+                        <div class="circle circle-5"></div>
+                        <div class="circle circle-6"></div>
+                        <div class="circle circle-7"></div>
+                        <div class="circle circle-8"></div>
+                        <div class="circle circle-9"></div>
+                        <div class="circle circle-10"></div>
+                        <div class="circle circle-11"></div>
+                        <div class="circle circle-12"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero-section">
+        <div class="hero-title-wrapper">
+            <h1 class="hero-title stacked">STUDIJNÍ PORTFOLIO</h1>
+            <div class="hero-right">
+                <div class="hero-scroll-arrow">↘</div>
+            </div>
+        </div>
+        <div class="hero-meta">
+            <span>Katedra informačních studií a&nbsp;knihovnictví, FF MU</span>
+            <span>Magisterské studium, 1.&nbsp;semestr</span>
+            <span>2026</span>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         KDO JSEM — foto + úvod
+         ==================================================================== -->
+    <main class="container" style="padding-top: 0;">
+        <div class="grid-layout">
+            <h2 class="section-title">KDO JSEM</h2>
+
+            <div class="about-content">
+                <div>
+                    <p class="qa-lead">
+                        Jsem UX/UI designérka. Baví mě strukturovat a&nbsp;organizovat informace tak, aby
+                        jim lidé rozuměli. Zajímá mě, jak uživatele navést k&nbsp;cíli a&nbsp;jak stavět
+                        rozhraní, která se nemusí vysvětlovat.
+                    </p>
+                    <div class="qa-list">
+                        <p>
+                            Na KISK jsem přišla z&nbsp;prakticky zaměřeného studia multimédií na VŠE.
+                            Specializovala jsem se tam na design uživatelských rozhraní, ale naučila
+                            jsem se i&nbsp;řadu dalších disciplín — motion design, 3D modelování
+                            a&nbsp;vizualizace, video a&nbsp;střih, fotografii, grafický design a&nbsp;brand identitu
+                            i&nbsp;ilustraci. Rozšířilo mi to obzory víc, než jsem čekala.
+                            Naučila jsem se tvořit pro business a&nbsp;s&nbsp;obchodními cíli na paměti. Ptát se,
+                            co má rozhraní firmě přinést a&nbsp;podle čeho se pozná, že funguje — a&nbsp;ne jen
+                            jak bude vypadat. V&nbsp;praxi dnes řeším hlavně rozhraní s&nbsp;vysokou hustotou
+                            informací: technické SaaS produkty, bezpečnostní dashboardy, administrační
+                            a&nbsp;datová&nbsp;rozhraní.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ====================================================================
+         MOTIVACE · OČEKÁVÁNÍ · CÍL
+         ==================================================================== -->
+    <section class="dark-band">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="image-container snow-host">
+                    <canvas id="pixelsnow" aria-hidden="true"></canvas>
+                </div>
+
+                <h2 class="section-title">PROČ KISK</h2>
+
+                <div class="services-list">
+
+                    <div class="service-item">
+                        <h3 class="service-name">Motivace</h3>
+                        <div class="service-details">
+                            <p class="service-description">
+                                KISK jsem si vybrala proto, že informační věda řeší tu část mojí práce,
+                                kterou design sám neobsáhne: jak lidé informace hledají, jak je posuzují,
+                                komu nejsou dostupné a&nbsp;co se děje, když je jich příliš.
+                            </p>
+                            <p class="service-description">
+                                U&nbsp;rozhraní s&nbsp;vysokou hustotou informací to přestává být teoretická otázka.
+                                Když uživatel hledá jednu věc mezi stovkami, nerozhodne vizuál, ale to, jak
+                                je obsah pojmenovaný, roztříděný a&nbsp;zpřístupněný. K&nbsp;tomu jsem chtěla mít víc
+                                než vlastní zkušenost a&nbsp;dobrý odhad.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="service-item">
+                        <h3 class="service-name">Očekávání</h3>
+                        <div class="service-details">
+                            <p class="service-description">
+                                Čekám, že si studium rozšíří obzory za hranice toho, co už umím, a&nbsp;že mě
+                                donutí svoje rozhodnutí obhájit před někým, kdo není klient. Konkrétně si
+                                chci odnést:
+                            </p>
+                            <ul class="service-description">
+                                <li>metodiku, kterou použiju i&nbsp;mimo školu — od formulace otázky po doložení odpovědi</li>
+                                <li>odborné zázemí pro to, co zatím řeším citem: informační architekturu, vyhledávání a&nbsp;přístupnost</li>
+                                <li>lepší práci s&nbsp;daty — jak je vyhodnotit a&nbsp;jak je pak ukázat, aby se podle nich dalo rozhodnout</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-item">
+                        <h3 class="service-name">Cíl</h3>
+                        <div class="service-details">
+                            <p class="service-description">
+                                Cíl mám jeden a&nbsp;je to spíš směr než bod: rozšířit si obzory a&nbsp;zkušenosti
+                                a&nbsp;naučit se k&nbsp;informacím přistupovat metodicky. Chci umět postavit otázku,
+                                vybrat k&nbsp;ní metodu a&nbsp;doložit, že odpověď něco znamená — a&nbsp;umět to pak
+                                vrátit zpátky do návrhu rozhraní.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         REFLEXE PŘEDMĚTŮ — covery, texty doplnit
+         ==================================================================== -->
+    <!--
+        POZNÁMKY K&nbsp;DOPLNĚNÍ (jen v&nbsp;kódu, na stránce se nezobrazí):
+        · Cover u&nbsp;karty: odkomentuj <img> a&nbsp;smaž <div class="cover-placeholder">.
+        · Rozdělení na A&nbsp;a&nbsp;B/C předměty zkontroluj v&nbsp;ISu — je odhadnuté podle kódů.
+        · Až bude reflexe hotová, změň <article> na <a href="…"> a&nbsp;smaž štítek stavu.
+    -->
+    <main class="container reflexe-head">
+        <div class="grid-layout">
+            <h2 class="big-heading">REFLEXE PŘEDMĚTŮ</h2>
+        </div>
+    </main>
+
+    <!-- A&nbsp;PŘEDMĚTY -->
+    <section class="projects-container">
+        <div class="grid-layout" style="row-gap: 0;">
+            <div class="group-head">
+                <h2>A&nbsp;předměty</h2>
+                <span class="group-count">4 předměty · povinné</span>
+            </div>
+        </div>
+
+        <div class="projects-grid" style="margin-top: var(--spacing-2xl);">
+
+            <!-- ===== ISKM01 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm01_cover.jpg" alt="ISKM01 Informační vědy" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM01</div>
+                </div>
+                <div class="project-tags">ISKM01 • A&nbsp;předmět</div>
+                <h3>Informační vědy</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+            <!-- ===== ISKM02 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm02_cover.jpg" alt="ISKM02 Design informačních služeb, rozhraní a interakcí" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM02</div>
+                </div>
+                <div class="project-tags">ISKM02 • A&nbsp;předmět</div>
+                <h3>Design informačních služeb, rozhraní a&nbsp;interakcí</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+            <!-- ===== ISKM03 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm03_cover.jpg" alt="ISKM03 Literatura, knihovní procesy a trh" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM03</div>
+                </div>
+                <div class="project-tags">ISKM03 • A&nbsp;předmět</div>
+                <h3>Literatura, knihovní procesy a&nbsp;trh</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+            <!-- ===== ISKM04 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm04_cover.jpg" alt="ISKM04 Seminář k diplomové práci I" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM04</div>
+                </div>
+                <div class="project-tags">ISKM04 • A&nbsp;předmět</div>
+                <h3>Seminář k&nbsp;diplomové práci I: Východiska a&nbsp;metodologie</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- B/C PŘEDMĚTY -->
+    <section class="projects-container" style="padding-top: 0;">
+        <div class="grid-layout" style="row-gap: 0;">
+            <div class="group-head">
+                <h2>B/C předměty</h2>
+                <span class="group-count">3 předměty · volitelné</span>
+            </div>
+        </div>
+
+        <div class="projects-grid" style="margin-top: var(--spacing-2xl);">
+
+            <!-- ===== ISKM100 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm100_cover.jpg" alt="ISKM100 Art-direction digitálních médií" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM100</div>
+                </div>
+                <div class="project-tags">ISKM100 • B/C předmět</div>
+                <h3>Art-direction digitálních médií</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+            <!-- ===== ISKM56 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm56_cover.jpg" alt="ISKM56 Vizualizace dat" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM56</div>
+                </div>
+                <div class="project-tags">ISKM56 • B/C předmět</div>
+                <h3>Vizualizace dat</h3>
+                <span class="course-status">Reflexe se připravuje</span>
+            </article>
+
+            <!-- ===== ISKM91 ===== -->
+            <article class="course-card">
+                <div class="project-image">
+                    <!-- <img src="iskm91_cover.jpg" alt="ISKM91 Úvod do facilitace" loading="lazy"> -->
+                    <div class="cover-placeholder" aria-hidden="true">ISKM91</div>
+                </div>
+                <div class="project-tags">ISKM91 • B/C předmět</div>
+                <h3>Úvod do facilitace</h3>
+                <span class="course-status done">Předmět ukončen · reflexe se připravuje</span>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ====================================================================
+         SEMESTR A&nbsp;PLÁN — zatím schované.
+         Obnovíš smazáním řádku "SKRYTO ZACATEK" níž a&nbsp;dvojice na konci bloku.
+         ==================================================================== -->
+    <!-- SKRYTO ZACATEK
+    <main class="container" style="padding-top: 0;">
+        <div class="grid-layout">
+            <h2 class="section-title">SEMESTR</h2>
+
+            <div class="about-content">
+                <div>
+                    <h3 class="section-heading">Jaký byl</h3>
+                    <div class="qa-list">
+                        <p>
+                            První semestr byl hlavně o&nbsp;tom zjistit, kde v&nbsp;tomhle oboru vlastně stojím.
+                            Přišla jsem s&nbsp;tím, že mám praxi a&nbsp;chybí mi teorie. Ukázalo se, že mi chybí
+                            i&nbsp;trpělivost na dlouhé texty a&nbsp;že psát akademicky je dovednost sama pro sebe —
+                            ne jen slušnější verze toho, jak píšu jinak.
+                        </p>
+                        <p>
+                            Nejvíc mi zatím daly předměty, od kterých jsem to nečekala. Knihovní procesy
+                            jsem si zapisovala jako povinnost a&nbsp;skončila jsem u&nbsp;otázek, které se mi pletou
+                            do práce: co je ve službě vidět, co je na ní drahé a&nbsp;proč to spolu většinou
+                            nesouvisí. Konkrétní zjištění nechávám do reflexí výš, ať to tady není dvakrát.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-heading" style="grid-column: 1;">Jaký bude další</h3>
+
+            <ol class="plan-list">
+                <li>
+                    <span class="plan-num">01</span>
+                    <span class="plan-body">
+                        <strong>Mít téma diplomky a&nbsp;hotový výzkumný design.</strong>
+                        Ne obecné zadání, ale otázku, metodu a&nbsp;důvod, proč zvolená metoda na tu otázku
+                        odpovídá. Chci do dalšího semináře vstupovat s&nbsp;něčím, co se dá rozcupovat.
+                    </span>
+                </li>
+                <li>
+                    <span class="plan-num">02</span>
+                    <span class="plan-body">
+                        <strong>Zapsat si jeden předmět, který mě vyvede z&nbsp;komfortu.</strong>
+                        Zatím volím podle toho, co mi jde. Příští semestr chci aspoň jeden kurz, kde budu
+                        ta, co nejmíň ví.
+                    </span>
+                </li>
+                <li>
+                    <span class="plan-num">03</span>
+                    <span class="plan-body">
+                        <strong>Dotáhnout jeden školní výstup do publikovatelné podoby.</strong>
+                        Většina seminárních prací skončí v&nbsp;ISu a&nbsp;tam zůstane. Chci z&nbsp;jedné udělat článek
+                        nebo případovou studii, která obstojí i&nbsp;mimo školu.
+                    </span>
+                </li>
+                <li>
+                    <span class="plan-num">04</span>
+                    <span class="plan-body">
+                        <strong>Chodit na to, co KISK dělá navíc.</strong>
+                        Konference, workshopy, projekty katedry. V&nbsp;prvním semestru jsem řešila, ať stíhám
+                        povinnosti; to je pochopitelné a&nbsp;zároveň je to škoda.
+                    </span>
+                </li>
+                <li>
+                    <span class="plan-num">05</span>
+                    <span class="plan-body">
+                        <strong>Psát reflexe průběžně, ne na konci.</strong>
+                        Tahle stránka je důkaz, proč: nejlepší postřehy mám týden po semináři, ne v&nbsp;lednu.
+                    </span>
+                </li>
+            </ol>
+        </div>
+    </main>
+    SKRYTO KONEC -->
+
+    <!-- ====================================================================
+         ZPĚT
+         ==================================================================== -->
+    <div class="page-foot">
+        <a href="index.html" class="back-link">
+            <span class="back-arrow" aria-hidden="true">
+                <!-- stejné SVG jako .intro-arrow v sekci About na index.html -->
+                <svg viewBox="0 0 100 100">
+                    <line x1="10" y1="10" x2="90" y2="90" />
+                    <line x1="90" y1="90" x2="90" y2="40" />
+                    <line x1="90" y1="90" x2="40" y2="90" />
+                </svg>
+            </span>
+            <span>Zpět na portfolio</span>
+        </a>
+    </div>
+
+    <!-- ====================================================================
+         FOOTER — stejný jako na index.html
+         ==================================================================== -->
+    <footer class="dark-footer">
+        <div class="footer-container">
+            <div class="footer-name">
+                <h2 class="footer-title">Nela Flosova</h2>
+            </div>
+        </div>
+
+        <div class="footer-card">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-heading">Navigate</h3>
+                    <ul class="footer-links">
+                        <li><a href="projects_list.html">Projects</a></li>
+                        <li><a href="index.html#intro-section">About</a></li>
+                        <li><a href="index.html#services-section">Services</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="copyFooterEmail(this)">nela.flosova@email.cz</a></li>
+                        <li><a href="https://www.linkedin.com/in/nela-flosova" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">Location</h3>
+                    <p class="footer-text">Prague, Czech Republic</p>
+                    <p class="footer-text">Available for projects</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ======================================================================
+           PixelSnow — padající pixelové vločky, reagují na myš.
+           Vychází z reactbits.dev/backgrounds/pixel-snow (React + WebGL2),
+           přepsané do vanilla 2D canvasu.
+
+           Kreslí se přímo na plátno jako bloky o straně pixelSize, ale pozice
+           se zaokrouhluje na celý fyzický pixel, ne na celou buňku mřížky —
+           díky tomu vločky padají plynule a přitom zůstanou ostré.
+           ====================================================================== */
+        (function pixelSnow() {
+            'use strict';
+
+            var canvas = document.getElementById('pixelsnow');
+            if (!canvas) return;
+            var host = canvas.parentElement;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            /* --- parametry --- */
+            var CFG = {
+                color: '255,255,255',
+                density: 0.4,      // 0..1, počet vloček na plochu
+                speed: 1,          // násobič rychlosti pádu
+                wind: 0.25,        // vodorovný tah
+                sway: 0.5,         // amplituda houpání
+                flakeSize: 1,      // 0..2, posouvá rozdělení velikostí
+                pixelSize: 3,      // velikost jedné buňky vločky v px
+                depth: 0.6,        // parallax a ztmavení menších vloček
+                brightness: 1,
+                glow: 0.8,
+                twinkle: 0.35,
+                intro: true
+            };
+
+            var MAX_FLAKES = 4000;
+            var RADIUS = 120;
+            var FALL = [16, 24, 34, 48, 66];
+            var LEVEL_LIGHT = [0.42, 0.58, 0.76, 0.92, 1];
+            var WEIGHTS = [0.46, 0.27, 0.15, 0.08, 0.04];
+            var GLOW_DIV = 6;
+
+            /* --- sprity: '.' prázdno, 'x' okraj, 'o' půltón, '@' střed --- */
+            var ART = [
+                ['@'],
+                ['.x.', 'x@x', '.x.'],
+                ['..x..', 'x.o.x', '.o@o.', 'x.o.x', '..x..'],
+                ['...x...', '.x.o.x.', '..ooo..', 'xoo@oox', '..ooo..', '.x.o.x.', '...x...'],
+                ['....x....', '.x..o..x.', '..o.o.o..', '...ooo...', 'xooo@ooox', '...ooo...', '..o.o.o..', '.x..o..x.', '....x....'],
+                ['x...x', '.o.o.', '..@..', '.o.o.', 'x...x'],
+                ['x..x..x', '.o.o.o.', '..ooo..', 'xoo@oox', '..ooo..', '.o.o.o.', 'x..x..x'],
+                ['x...x...x', '.o..o..o.', '..o.o.o..', '...ooo...', 'xooo@ooox', '...ooo...', '..o.o.o..', '.o..o..o.', 'x...x...x']
+            ];
+            var ALT_OF = { 2: 5, 3: 6, 4: 7 };
+
+            /* buňky rozdělené podle jasu, ať se každá skupina kreslí jednou alfou */
+            var SPRITES = ART.map(function (rows) {
+                var size = rows.length;
+                var g = [[], [], []];
+                for (var y = 0; y < size; y++) {
+                    for (var x = 0; x < rows[y].length; x++) {
+                        var ch = rows[y][x];
+                        if (ch === '.') continue;
+                        var gi = ch === '@' ? 2 : (ch === 'o' ? 1 : 0);
+                        g[gi].push(x, y);
+                    }
+                }
+                return { size: size, half: Math.floor(size / 2), groups: g };
+            });
+            var CORE = [0, 0.5, 1];
+
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            var W = 0, H = 0, px = 3, ratio = 1;
+            var glowA, glowB, gaCtx, gbCtx, gw = 0, gh = 0;
+            var flakes = [];
+            var levelW = WEIGHTS.slice();
+            var rafId = 0, lastT = 0, t0 = 0, onScreen = true;
+
+            var ptr = {
+                x: -1e5, y: -1e5, vx: 0, vy: 0,
+                inside: false, push: 0, lastX: 0, lastY: 0, lastT: 0, has: false
+            };
+
+            function buildWeights() {
+                var s = CFG.flakeSize - 1, sum = 0, i;
+                for (i = 0; i < 5; i++) {
+                    levelW[i] = WEIGHTS[i] * Math.pow(2.2, s * (i - 1.5));
+                    sum += levelW[i];
+                }
+                for (i = 0; i < 5; i++) levelW[i] /= sum;
+            }
+
+            function pickLevel() {
+                var r = Math.random(), acc = 0;
+                for (var i = 0; i < 5; i++) {
+                    acc += levelW[i];
+                    if (r < acc) return i;
+                }
+                return 0;
+            }
+
+            function roll(f, atTop) {
+                var lvl = pickLevel();
+                f.lvl = lvl;
+                f.sprite = (lvl >= 2 && Math.random() < 0.5) ? ALT_OF[lvl] : lvl;
+                f.drift = 0.7 + Math.random() * 0.6;
+                f.rate = 0.6 + Math.random() * 0.9;
+                f.phase = Math.random() * Math.PI * 2;
+                f.spark = Math.random() * 100;
+                f.seed = Math.random();
+                f.par = 1 - CFG.depth * (1 - (lvl + 1) / 5) * 0.75;
+                f.light = 1 - CFG.depth * (1 - LEVEL_LIGHT[lvl]);
+                if (atTop) {
+                    f.x = -20 + Math.random() * (W + 40);
+                    f.y = -40 + Math.random() * 30;
+                    f.vx = CFG.wind * 46 * f.par * f.drift;
+                    f.vy = FALL[lvl] * f.par * CFG.speed * f.drift;
+                }
+            }
+
+            function build() {
+                var r = host.getBoundingClientRect();
+                W = Math.round(r.width);
+                H = Math.round(r.height);
+                if (W <= 0 || H <= 0) return false;
+
+                px = Math.min(12, Math.max(1, Math.round(CFG.pixelSize)));
+
+                /* celé číslo, aby blok o straně px seděl na mřížku fyzických pixelů */
+                ratio = Math.min(2, Math.max(1, Math.round(window.devicePixelRatio || 1)));
+                canvas.width = W * ratio;
+                canvas.height = H * ratio;
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+                gw = Math.max(1, Math.ceil(W / GLOW_DIV));
+                gh = Math.max(1, Math.ceil(H / GLOW_DIV));
+                if (!glowA) {
+                    glowA = document.createElement('canvas');
+                    glowB = document.createElement('canvas');
+                    gaCtx = glowA.getContext('2d');
+                    gbCtx = glowB.getContext('2d');
+                }
+                glowA.width = gw; glowA.height = gh;
+                glowB.width = gw; glowB.height = gh;
+
+                buildWeights();
+                var want = Math.round(Math.min(MAX_FLAKES, Math.max(0, W * H * CFG.density / 1100)));
+                while (flakes.length > want) flakes.pop();
+                while (flakes.length < want) {
+                    var f = {};
+                    roll(f, true);
+                    f.x = Math.random() * W;
+                    f.y = Math.random() * H;
+                    flakes.push(f);
+                }
+                return true;
+            }
+
+            function stepFlakes(dt, now) {
+                if (reduce) return;
+                var ease = 1 - Math.exp(-dt * 2.2);
+                var windPx = CFG.wind * 46;
+
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+
+                    var swing = Math.sin(now * f.rate + f.phase) * CFG.sway * (6 + 7 * f.lvl);
+                    var tx = (windPx * f.par + swing) * f.drift;
+                    var ty = FALL[f.lvl] * f.par * CFG.speed * f.drift;
+                    f.vx += (tx - f.vx) * ease;
+                    f.vy += (ty - f.vy) * ease;
+
+                    if (ptr.push > 0.001) {
+                        var dx = f.x - ptr.x, dy = f.y - ptr.y;
+                        var d = Math.sqrt(dx * dx + dy * dy);
+                        if (d > 0.001 && d < RADIUS) {
+                            var near = 1 - d / RADIUS;
+                            var rep = near * near * near * ptr.push * 1500 * dt;
+                            f.vx += (dx / d) * rep;
+                            f.vy += (dy / d) * rep;
+                            var carry = near * near * ptr.push * dt * 5;
+                            f.vx += ptr.vx * carry;
+                            f.vy += ptr.vy * carry;
+                        }
+                    }
+
+                    f.x += f.vx * dt;
+                    f.y += f.vy * dt;
+
+                    if (f.y > H + 24) roll(f, true);
+                    if (f.x < -24) f.x += W + 48;
+                    else if (f.x > W + 24) f.x -= W + 48;
+                }
+            }
+
+            function render(now) {
+                ctx.clearRect(0, 0, W, H);
+                gaCtx.clearRect(0, 0, gw, gh);
+
+                var introT = (CFG.intro && !reduce) ? Math.min(1, (now - t0) / 1.4) : 1;
+                var sweep = introT * 1.75;
+                var col = CFG.color;
+                var inv = 1 / ratio;
+
+                gaCtx.fillStyle = 'rgb(' + col + ')';
+                ctx.fillStyle = 'rgb(' + col + ')';
+
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+
+                    var spark = CFG.twinkle > 0
+                        ? Math.pow(Math.max(0, Math.sin(now * 0.9 + f.spark)), 60) * CFG.twinkle
+                        : 0;
+                    var b = Math.min(1, f.light * (0.85 + 0.6 * spark)) * CFG.brightness;
+                    if (introT < 1) {
+                        var rev = (sweep - f.y / H - f.seed * 0.25) / 0.35;
+                        rev = rev < 0 ? 0 : (rev > 1 ? 1 : rev);
+                        b *= rev * rev;
+                    }
+                    if (b <= 0.004) continue;
+
+                    var sp = SPRITES[f.sprite];
+
+                    /* zaokrouhlení na fyzický pixel — plynulý pohyb, ostrá hrana */
+                    var ox = Math.round((f.x - sp.half * px) * ratio) * inv;
+                    var oy = Math.round((f.y - sp.half * px) * ratio) * inv;
+                    var span = sp.size * px;
+                    if (ox > W || oy > H || ox + span < 0 || oy + span < 0) continue;
+
+                    for (var g = 0; g < 3; g++) {
+                        var cells = sp.groups[g];
+                        if (!cells.length) continue;
+                        var v = b * (0.82 + 0.18 * CORE[g]);
+                        ctx.globalAlpha = 1 - Math.exp(-1.6 * v);
+                        for (var k = 0; k < cells.length; k += 2) {
+                            ctx.fillRect(ox + cells[k] * px, oy + cells[k + 1] * px, px, px);
+                        }
+                    }
+
+                    /* podklad pro záři: jeden obdélník na vločku do malého plátna */
+                    if (CFG.glow > 0) {
+                        gaCtx.globalAlpha = Math.min(1, b * 0.6);
+                        gaCtx.fillRect(ox / GLOW_DIV, oy / GLOW_DIV, span / GLOW_DIV, span / GLOW_DIV);
+                    }
+                }
+                ctx.globalAlpha = 1;
+                gaCtx.globalAlpha = 1;
+
+                /* záře: rozmázne se v malém rozlišení, pak se roztáhne a přičte */
+                if (CFG.glow > 0) {
+                    gbCtx.clearRect(0, 0, gw, gh);
+                    gbCtx.filter = 'blur(2px)';
+                    gbCtx.drawImage(glowA, 0, 0);
+                    gbCtx.filter = 'none';
+
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    ctx.globalAlpha = Math.min(1, 0.5 * CFG.glow);
+                    ctx.drawImage(glowB, 0, 0, W, H);
+                    ctx.restore();
+                }
+            }
+
+            function frame(ts) {
+                rafId = 0;
+                var now = ts / 1000;
+                if (!t0) t0 = now;
+                var dt = lastT ? Math.min(0.05, now - lastT) : 1 / 60;
+                lastT = now;
+
+                var decay = Math.exp(-6 * dt);
+                ptr.vx *= decay;
+                ptr.vy *= decay;
+                var rate = ptr.inside ? 6 : 3;
+                ptr.push += ((ptr.inside ? 1 : 0) - ptr.push) * Math.min(1, rate * dt);
+
+                stepFlakes(dt, now);
+                render(now);
+
+                if (onScreen) rafId = requestAnimationFrame(frame);
+                else lastT = 0;
+            }
+
+            function kick() {
+                if (!onScreen || rafId) return;
+                lastT = 0;
+                rafId = requestAnimationFrame(frame);
+            }
+
+            /* --- kurzor (plátno má pointer-events: none, čte se z okna) --- */
+            window.addEventListener('pointermove', function (e) {
+                var r = canvas.getBoundingClientRect();
+                var x = e.clientX - r.left, y = e.clientY - r.top;
+                var now = performance.now() / 1000;
+                if (ptr.has) {
+                    var dts = Math.max(1 / 240, now - ptr.lastT);
+                    var nvx = (x - ptr.lastX) / dts;
+                    var nvy = (y - ptr.lastY) / dts;
+                    /* vyhlazení, ať jeden rychlý pohyb myší neudělá ráz */
+                    ptr.vx = ptr.vx * 0.5 + Math.max(-3000, Math.min(3000, nvx)) * 0.5;
+                    ptr.vy = ptr.vy * 0.5 + Math.max(-3000, Math.min(3000, nvy)) * 0.5;
+                }
+                ptr.x = x; ptr.y = y;
+                ptr.lastX = x; ptr.lastY = y; ptr.lastT = now;
+                ptr.has = true;
+                ptr.inside = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+            }, { passive: true });
+
+            document.addEventListener('pointerleave', function () {
+                ptr.inside = false;
+                ptr.has = false;
+            });
+
+            /* --- rozměry a viditelnost --- */
+            var resizeTimer = 0;
+            function rebuild() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    if (build()) kick();
+                }, 120);
+            }
+
+            if (window.ResizeObserver) new ResizeObserver(rebuild).observe(host);
+            else window.addEventListener('resize', rebuild);
+
+            if (window.IntersectionObserver) {
+                new IntersectionObserver(function (entries) {
+                    onScreen = entries[0].isIntersecting;
+                    if (onScreen) kick();
+                }, { rootMargin: '150px' }).observe(host);
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) kick();
+            });
+
+            if (build()) kick();
+        })();
+
+        function copyFooterEmail(link) {
+            navigator.clipboard.writeText('nela.flosova@email.cz').then(function () {
+                const originalText = link.textContent;
+                link.textContent = 'Copied!';
+                setTimeout(function () {
+                    link.textContent = originalText;
+                }, 1200);
+            });
+        }
+    </script>
+
+</body>
+
+</html>
