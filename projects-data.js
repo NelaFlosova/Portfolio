@@ -5,7 +5,7 @@ const projectsData = [
         title: "Security Data Dashboard",
         tags: ["UX/UI Design", "Data Visualization"],
         categories: ["ui-ux"],
-        url: "project-gapcontrol.html",
+        url: "project-gapcontrol",
         image: "gapcontrol_1.png"
     },
     {
@@ -13,7 +13,7 @@ const projectsData = [
         title: "Security Tool Animation",
         tags: ["Motion Design", "Animation"],
         categories: ["graphics"],
-        url: "project-logcontrol.html",
+        url: "project-logcontrol",
         image: "logcontrol_1.jpg"
     },
     {
@@ -21,7 +21,7 @@ const projectsData = [
         title: "Conference Drink Design",
         tags: ["Product Design", "Marketing"],
         categories: ["graphics"],
-        url: "project-cyberrelax.html",
+        url: "project-cyberrelax",
         image: "cyberrelax_3.jpg"
     },
     {
@@ -29,7 +29,7 @@ const projectsData = [
         title: "Book Resale Bookmarks",
         tags: ["Illustration", "Print Design"],
         categories: ["graphics"],
-        url: "project-knihobot.html",
+        url: "project-knihobot",
         image: "knihobot_1.jpg"
     },
     {
@@ -37,7 +37,7 @@ const projectsData = [
         title: "iPhone 3D Render",
         tags: ["3D", "Visualization"],
         categories: ["3d"],
-        url: "project-iphone.html",
+        url: "project-iphone",
         image: "iphone_1.jpg"
     },
     {
@@ -45,7 +45,7 @@ const projectsData = [
         title: "Coffee Pickup Wireframe",
         tags: ["Wireframing", "UX Design"],
         categories: ["ui-ux"],
-        url: "project-coffeeux.html",
+        url: "project-coffeeux",
         image: "coffeeux_1.jpg"
     },
     {
@@ -61,7 +61,7 @@ const projectsData = [
         title: "Architectural Visualization",
         tags: ["3D Modeling", "Architectural Design"],
         categories: ["3d"],
-        url: "project-architecture.html",
+        url: "project-architecture",
         image: "archviz_3.jpg"
     },
     {
@@ -69,7 +69,7 @@ const projectsData = [
         title: "Café Imervere Website",
         tags: ["UI Design", "Web Presentation"],
         categories: ["ui-ux"],
-        url: "project-imrvere.html",
+        url: "project-imrvere",
         image: "imrvere_1.jpg"
     },
     {
@@ -77,7 +77,7 @@ const projectsData = [
         title: "Mountain Guesthouse Brand",
         tags: ["Brand Identity", "Visual Design"],
         categories: ["graphics"],
-        url: "project-pension.html",
+        url: "project-pension",
         image: "pension_3.jpg"
     }
 ];
